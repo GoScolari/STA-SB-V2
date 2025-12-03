@@ -1,0 +1,74 @@
+"table_name","column_name","ordinal_position","data_type","character_maximum_length","is_nullable","column_default","key_type","foreign_table_name","foreign_column_name"
+"alerta","id_alerta",1,"integer",NULL,"NO","nextval('alerta_id_alerta_seq'::regclass)","PK",NULL,NULL
+"alerta","id_estacion",2,"integer",NULL,"YES",NULL,"FK","estacion","id_estacion"
+"alerta","id_sensor",3,"integer",NULL,"YES",NULL,"FK","sensor","id_sensor"
+"alerta","id_configuracion",4,"integer",NULL,"YES",NULL,"FK","configuracion_alerta","id_configuracion"
+"alerta","severidad",5,"character varying",20,"YES",NULL,"",NULL,NULL
+"alerta","valor_medido",6,"double precision",NULL,"YES",NULL,"",NULL,NULL
+"alerta","fecha_alerta",7,"timestamp without time zone",NULL,"YES","CURRENT_TIMESTAMP","",NULL,NULL
+"alerta","notificacion",8,"boolean",NULL,"YES","false","",NULL,NULL
+"comando","id_comando",1,"integer",NULL,"NO","nextval('comando_id_comando_seq'::regclass)","PK",NULL,NULL
+"comando","id_compuerta",2,"integer",NULL,"YES",NULL,"FK","compuerta","id_compuerta"
+"comando","id_usuario",3,"integer",NULL,"YES",NULL,"FK","usuario","id_usuario"
+"comando","tipo_comando",4,"character varying",20,"NO",NULL,"",NULL,NULL
+"comando","parametro",5,"character varying",50,"YES",NULL,"",NULL,NULL
+"comando","fecha_emision",6,"timestamp without time zone",NULL,"YES","CURRENT_TIMESTAMP","",NULL,NULL
+"comando","fecha_ejecucion",7,"timestamp without time zone",NULL,"YES",NULL,"",NULL,NULL
+"comando","estado",8,"character varying",20,"YES","'pendiente'::character varying","",NULL,NULL
+"compuerta","id_compuerta",1,"integer",NULL,"NO","nextval('compuerta_id_compuerta_seq'::regclass)","PK",NULL,NULL
+"compuerta","id_estacion",2,"integer",NULL,"YES",NULL,"FK","estacion","id_estacion"
+"compuerta","estado_actual",3,"character varying",20,"YES",NULL,"",NULL,NULL
+"compuerta","posicion_actual",4,"integer",NULL,"YES",NULL,"",NULL,NULL
+"compuerta","finales_carrera",5,"boolean",NULL,"YES","false","",NULL,NULL
+"compuerta","operativa",6,"boolean",NULL,"YES","true","",NULL,NULL
+"configuracion_alerta","id_configuracion",1,"integer",NULL,"NO","nextval('configuracion_alerta_id_configuracion_seq'::regclass)","PK",NULL,NULL
+"configuracion_alerta","id_usuario",2,"integer",NULL,"YES",NULL,"FK","usuario","id_usuario"
+"configuracion_alerta","nombre_alerta",3,"character varying",100,"NO",NULL,"",NULL,NULL
+"configuracion_alerta","tipo_alerta",4,"character varying",50,"YES",NULL,"",NULL,NULL
+"configuracion_alerta","umbral_min",5,"double precision",NULL,"YES",NULL,"",NULL,NULL
+"configuracion_alerta","umbral_max",6,"double precision",NULL,"YES",NULL,"",NULL,NULL
+"configuracion_alerta","activa",7,"boolean",NULL,"YES","true","",NULL,NULL
+"estacion","id_estacion",1,"integer",NULL,"NO","nextval('estacion_id_estacion_seq'::regclass)","PK",NULL,NULL
+"estacion","id_ubicacion",2,"integer",NULL,"YES",NULL,"FK","ubicacion","id_ubicacion"
+"estacion","nombre_estacion",3,"character varying",100,"NO",NULL,"",NULL,NULL
+"estacion","activa",4,"boolean",NULL,"YES","true","",NULL,NULL
+"estacion","fecha_instalacion",5,"timestamp without time zone",NULL,"YES",NULL,"",NULL,NULL
+"estacion","ultima_comunicacion",6,"timestamp without time zone",NULL,"YES",NULL,"",NULL,NULL
+"reporte","id_reporte",1,"integer",NULL,"NO","nextval('reporte_id_reporte_seq'::regclass)","PK",NULL,NULL
+"reporte","id_usuario",2,"integer",NULL,"YES",NULL,"FK","usuario","id_usuario"
+"reporte","nombre_reporte",3,"character varying",100,"NO",NULL,"",NULL,NULL
+"reporte","tipo_reporte",4,"character varying",50,"YES",NULL,"",NULL,NULL
+"reporte","fecha_inicio",5,"timestamp without time zone",NULL,"YES",NULL,"",NULL,NULL
+"reporte","fecha_fin",6,"timestamp without time zone",NULL,"YES",NULL,"",NULL,NULL
+"reporte","ruta_archivo",7,"character varying",255,"YES",NULL,"",NULL,NULL
+"reporte","fecha_generacion",8,"timestamp without time zone",NULL,"YES","CURRENT_TIMESTAMP","",NULL,NULL
+"rol","id_rol",1,"integer",NULL,"NO","nextval('rol_id_rol_seq'::regclass)","PK",NULL,NULL
+"rol","nombre_rol",2,"character varying",50,"NO",NULL,"",NULL,NULL
+"rol","descripcion",3,"text",NULL,"YES",NULL,"",NULL,NULL
+"sensor","id_sensor",1,"integer",NULL,"NO","nextval('sensor_id_sensor_seq'::regclass)","PK",NULL,NULL
+"sensor","id_estacion",2,"integer",NULL,"YES",NULL,"FK","estacion","id_estacion"
+"sensor","tipo_sensor",3,"character varying",50,"NO",NULL,"",NULL,NULL
+"sensor","unidad_medida",4,"character varying",20,"NO",NULL,"",NULL,NULL
+"sensor","rango_min",5,"double precision",NULL,"YES",NULL,"",NULL,NULL
+"sensor","rango_max",6,"double precision",NULL,"YES",NULL,"",NULL,NULL
+"sensor","fecha_calibracion",7,"timestamp without time zone",NULL,"YES",NULL,"",NULL,NULL
+"sensor","fecha_instalacion",8,"timestamp without time zone",NULL,"YES",NULL,"",NULL,NULL
+"sensor","ultima_comunicacion",9,"timestamp without time zone",NULL,"YES",NULL,"",NULL,NULL
+"sesion","id_sesion",1,"integer",NULL,"NO","nextval('sesion_id_sesion_seq'::regclass)","PK",NULL,NULL
+"sesion","id_usuario",2,"integer",NULL,"YES",NULL,"FK","usuario","id_usuario"
+"sesion","token_jwt",3,"character varying",512,"NO",NULL,"",NULL,NULL
+"sesion","fecha",4,"timestamp without time zone",NULL,"YES","CURRENT_TIMESTAMP","",NULL,NULL
+"ubicacion","id_ubicacion",1,"integer",NULL,"NO","nextval('ubicacion_id_ubicacion_seq'::regclass)","PK",NULL,NULL
+"ubicacion","nombre_sector",2,"character varying",100,"NO",NULL,"",NULL,NULL
+"ubicacion","latitud",3,"numeric",NULL,"YES",NULL,"",NULL,NULL
+"ubicacion","longitud",4,"numeric",NULL,"YES",NULL,"",NULL,NULL
+"ubicacion","descripcion",5,"text",NULL,"YES",NULL,"",NULL,NULL
+"usuario","id_usuario",1,"integer",NULL,"NO","nextval('usuario_id_usuario_seq'::regclass)","PK",NULL,NULL
+"usuario","nombre_usuario",2,"character varying",100,"NO",NULL,"",NULL,NULL
+"usuario","password",3,"character varying",255,"NO",NULL,"",NULL,NULL
+"usuario","email",4,"character varying",150,"NO",NULL,"",NULL,NULL
+"usuario","id_rol",5,"integer",NULL,"YES",NULL,"FK","rol","id_rol"
+"usuario","activo",6,"boolean",NULL,"YES","true","",NULL,NULL
+"usuario","fecha_creacion",7,"timestamp without time zone",NULL,"YES","CURRENT_TIMESTAMP","",NULL,NULL
+"usuario","ultimo_acceso",8,"timestamp without time zone",NULL,"YES",NULL,"",NULL,NULL
+"usuario","intento_fallido",9,"integer",NULL,"YES","0","",NULL,NULL
