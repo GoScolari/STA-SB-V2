@@ -1,0 +1,45 @@
+# Dependencias
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+nul
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build/dist
+dist/
+build/
+.next/
+out/
+
+# Logs
+logs/
+*.log
+
+# Reportes generados
+backend/reportes/*.pdf
+
+# Certificados
+*.pem
+
+# Cache
+.cache/
+.parcel-cache/
+
+# Claude
+.claude/
